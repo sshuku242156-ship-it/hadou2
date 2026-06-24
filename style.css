@@ -1,7 +1,74 @@
 html, body {
   margin: 0;
   padding: 0;
+  min-height: 100%;
+  font-family: system-ui, sans-serif;
+  background: #111;
+  color: #f4f4f4;
+}
+body {
+  overflow: hidden;
+}
+main {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  min-height: 100vh;
+}
+.controls {
+  padding: 16px 24px;
+  background: rgba(10, 10, 20, 0.95);
+  box-shadow: 0 2px 20px rgba(0, 0, 0, 0.4);
+  z-index: 2;
+}
+.controls h1 {
+  margin: 0 0 10px;
+  font-size: 1.2rem;
+}
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+.controls label {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.95rem;
+}
+.controls select,
+.controls button,
+.controls input[type="range"] {
+  border: 1px solid #444;
+  border-radius: 8px;
+  background: #141423;
+  color: #f4f4f4;
+  padding: 8px 10px;
+}
+.controls button {
+  cursor: pointer;
+}
+.controls .hint {
+  margin: 12px 0 0;
+  font-size: 0.9rem;
+  color: #aaa;
+}
+#canvas-container {
+  position: relative;
+  width: 100%;
+  height: calc(100vh - 144px);
 }
 canvas {
   display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+@media (max-width: 720px) {
+  .controls {
+    padding: 14px 16px;
+  }
+  .row {
+    flex-direction: column;
+    align-items: stretch;
+  }
 }
